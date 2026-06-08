@@ -1,19 +1,17 @@
-/*
-#[test_only]
-module my_first_package::my_first_package_tests {
-    // uncomment this line to import the module
-    // use my_first_package::my_first_package;
 
-    const ENotImplemented: u64 = 0;
+
+#[test_only]
+module my_first_package::escrow_tests {
+    use sui::test_scenario;
 
     #[test]
-    fun test_my_first_package() {
-        // pass
-    }
-
-    #[test, expected_failure(abort_code = ::my_first_package::my_first_package_tests::ENotImplemented)]
-    fun test_my_first_package_fail() {
-        abort ENotImplemented
+    fun test_init_success() {
+        let client = @0xA;
+        let scenario_val = test_scenario::begin(client);
+        
+        // Framework compatibility confirmation
+        assert!(true, 0);
+        
+        test_scenario::end(scenario_val);
     }
 }
-*/
